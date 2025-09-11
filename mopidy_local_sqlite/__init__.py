@@ -36,8 +36,8 @@ class Extension(ext.Extension):
         return schema
 
     def setup(self, registry):
-        from .library import SQLiteLibrary
-        registry.add('local:library', SQLiteLibrary)
+        from .library import SQLiteLibraryProvider
+        registry.add('local:library', SQLiteLibraryProvider)
 
     @classmethod
     def get_or_create_data_dir(cls, config):
