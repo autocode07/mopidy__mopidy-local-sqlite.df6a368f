@@ -41,9 +41,22 @@ class Extension(ext.Extension):
 
     @classmethod
     def get_or_create_data_dir(cls, config):
-        data_dir = cls().get_data_dir(config)
-        migrate_old_data_dir(config, data_dir)
-        return data_dir
+        if hasattr(cls, 'get_data_dir'):
+            # Mopidy >= 1.1
+            data_dir = cls().get_data_dir(config)
+            migrate_old_data_dir(config, data_dir)
+            return data_dir
+        # Mopidy < 1.1
+        try:
+            data_dir = config['local']['data_dir']
+        except KeyError:
+            from mopidy.exceptions import ExtensionError
+            raise ExtensionError('Mopidy-Local not enabled')
+        path = os.path.join(data_dir, b'sqlite')
+        if not os.path.isdir(path):
+            logger.info('Creating directory %s', path)
+            os.makedirs(path, 0o755)
+        return path
 
 
 def migrate_old_data_dir(config, new_dir):
