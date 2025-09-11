@@ -53,9 +53,4 @@ def migrate_old_data_dir(config, new_dir):
     if not os.path.isdir(old_dir):
         return
     logger.info('Migrating Mopidy-Local-SQLite to new data dir')
-    for filename in os.listdir(old_dir):
-        old_path = os.path.join(old_dir, filename)
-        new_path = os.path.join(new_dir, filename)
-        logger.info('Moving %r to %r', old_path, new_path)
-        os.rename(old_path, new_path)
     os.rmdir(old_dir)
