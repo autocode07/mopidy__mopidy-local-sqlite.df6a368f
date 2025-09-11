@@ -50,8 +50,6 @@ def migrate_old_data_dir(config, new_dir):
     # Remove this method when we're confident most users have upgraded away
     # from Mopidy 1.0.
     old_dir = os.path.join(config['core']['data_dir'], b'local', b'sqlite')
-    if not os.path.isdir(old_dir):
-        return
     logger.info('Migrating Mopidy-Local-SQLite to new data dir')
     for filename in os.listdir(old_dir):
         old_path = os.path.join(old_dir, filename)
