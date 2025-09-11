@@ -41,9 +41,15 @@ class Extension(ext.Extension):
 
     @classmethod
     def get_or_create_data_dir(cls, config):
-        data_dir = cls().get_data_dir(config)
-        migrate_old_data_dir(config, data_dir)
-        return data_dir
+        try:
+            data_dir = config['local']['data_dir']
+        except KeyError:
+            data_dir = b''
+        path = os.path.join(config['core']['data_dir'], data_dir)
+        if not os.path.isdir(path):
+            logger.info('Creating directory %s', path)
+            os.makedirs(path, 0o755)
+        return path
 
 
 def migrate_old_data_dir(config, new_dir):
