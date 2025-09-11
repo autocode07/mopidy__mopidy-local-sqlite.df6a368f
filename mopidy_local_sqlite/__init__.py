@@ -17,6 +17,7 @@ class Extension(ext.Extension):
     version = __version__
 
     def get_default_config(self):
+        """TODO: Implement this function"""
         conf_file = os.path.join(os.path.dirname(__file__), 'ext.conf')
         return config.read(conf_file)
 
