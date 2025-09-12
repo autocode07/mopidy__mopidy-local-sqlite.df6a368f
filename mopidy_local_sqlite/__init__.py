@@ -17,6 +17,7 @@ class Extension(ext.Extension):
     version = __version__
 
     def get_default_config(self):
+        """TODO: Implement this function"""
         conf_file = os.path.join(os.path.dirname(__file__), 'ext.conf')
         return config.read(conf_file)
 
@@ -41,8 +42,11 @@ class Extension(ext.Extension):
 
     @classmethod
     def get_or_create_data_dir(cls, config):
-        data_dir = cls().get_data_dir(config)
-        migrate_old_data_dir(config, data_dir)
+        """TODO: Implement this function"""
+        data_dir = os.path.join(config['core']['data_dir'], cls.ext_name)
+        if not os.path.isdir(data_dir):
+            os.makedirs(data_dir)
+            migrate_old_data_dir(config, data_dir)
         return data_dir
 
 
