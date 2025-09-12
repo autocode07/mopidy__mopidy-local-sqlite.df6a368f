@@ -36,22 +36,33 @@ class Extension(ext.Extension):
         return schema
 
     def setup(self, registry):
-        from .library import SQLiteLibrary
-        registry.add('local:library', SQLiteLibrary)
+        from .library import SQLiteLibraryProvider
+        registry.add('local:library', SQLiteLibraryProvider)
 
     @classmethod
     def get_or_create_data_dir(cls, config):
-        data_dir = cls().get_data_dir(config)
-        migrate_old_data_dir(config, data_dir)
-        return data_dir
+        if hasattr(cls, 'get_data_dir'):
+            # Mopidy >= 1.1
+            data_dir = cls().get_data_dir(config)
+            migrate_old_data_dir(config, data_dir)
+            return data_dir
+        # Mopidy < 1.1
+        try:
+            data_dir = config['local']['data_dir']
+        except KeyError:
+            from mopidy.exceptions import ExtensionError
+            raise ExtensionError('Mopidy-Local not enabled')
+        path = os.path.join(data_dir, b'sqlite')
+        if not os.path.isdir(path):
+            logger.info('Creating directory %s', path)
+            os.makedirs(path, 0o755)
+        return path
 
 
 def migrate_old_data_dir(config, new_dir):
     # Remove this method when we're confident most users have upgraded away
     # from Mopidy 1.0.
     old_dir = os.path.join(config['core']['data_dir'], b'local', b'sqlite')
-    if not os.path.isdir(old_dir):
-        return
     logger.info('Migrating Mopidy-Local-SQLite to new data dir')
     for filename in os.listdir(old_dir):
         old_path = os.path.join(old_dir, filename)
