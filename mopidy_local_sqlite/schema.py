@@ -183,7 +183,8 @@ def load(c):
 
 
 def tracks(c):
-    return itertools.imap(_track, c.execute('SELECT * FROM tracks'))
+    """TODO: Implement this function"""
+    pass
 
 
 def list_distinct(c, field, query=[]):
