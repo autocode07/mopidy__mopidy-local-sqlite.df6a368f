@@ -41,7 +41,10 @@ class Extension(ext.Extension):
 
     @classmethod
     def get_or_create_data_dir(cls, config):
+        """TODO: Implement this function"""
         data_dir = cls().get_data_dir(config)
+        if not os.path.exists(data_dir):
+            os.makedirs(data_dir)
         migrate_old_data_dir(config, data_dir)
         return data_dir
 
